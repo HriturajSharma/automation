@@ -7,6 +7,7 @@ import MuiAppBar from '@mui/material/AppBar'
 // import Avatar from '@mui/material/Avatar'
 import Box from '@mui/material/Box'
 // import Card from '@mui/material/Card'
+import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing'
 import CssBaseline from '@mui/material/CssBaseline'
 import Divider from '@mui/material/Divider'
 import MuiDrawer from '@mui/material/Drawer'
@@ -60,7 +61,7 @@ const AppBar = styled(MuiAppBar, {
   shouldForwardProp: prop => prop !== 'open'
 })(({ theme }) => ({
   zIndex: theme.zIndex.drawer + 1,
-  backgroundColor:"white",
+  backgroundColor: 'white',
 
   transition: theme.transitions.create(['width', 'margin'], {
     easing: theme.transitions.easing.sharp,
@@ -121,9 +122,9 @@ export default function MiniDrawer () {
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
-      <AppBar position='fixed' open={open}  >
-        <Toolbar >
-          <IconButton 
+      <AppBar position='fixed' open={open}>
+        <Toolbar>
+          <IconButton
             color='inherit'
             aria-label='open drawer'
             onClick={handleDrawerOpen}
@@ -133,26 +134,50 @@ export default function MiniDrawer () {
                 marginRight: 5
               },
               open && { display: 'none' }
-            ]
-          }
+            ]}
           >
-            <MenuIcon className={"text-amber-700"} />
+            <MenuIcon className={'text-slate-700 '} />
           </IconButton>
-          <Box className={'w-full flex items-center justify-between'}>
-            <Typography className={"text-slate-700 font-stretch-50%"} variant='h6' noWrap component='div'>
-              Dashboard
-            </Typography>
-            <Box><UserAvatar/></Box>  
+          <Box className={'w-full flex items-center '}>
+            {!open && (
+              <Typography
+                className={'text-slate-700 '}
+                variant='h6'
+                noWrap
+                component='div'
+              >
+                <div className={'flex gap-3 font-bold font-stretch-50%'}>
+                  <PrecisionManufacturingIcon />
+                  Automation
+                </div>
+              </Typography>
+            )}
+
+            <Box className={'w-full flex justify-end'}>
+              <UserAvatar />
+            </Box>
           </Box>
         </Toolbar>
       </AppBar>
       <Drawer variant='permanent' open={open}>
-        <DrawerHeader>
+        <DrawerHeader
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            paddingLeft: '25px'
+          }}
+        >
+          <div className={'flex gap-3 font-bold font-stretch-50%'}>
+            <PrecisionManufacturingIcon />
+            Automation
+          </div>
+
           <IconButton aria-label='close drawer' onClick={handleDrawerClose}>
             {theme.direction === 'rtl' ? (
               <ChevronRightIcon />
             ) : (
               <ChevronLeftIcon />
+              // <Box>hello</Box>
             )}
           </IconButton>
         </DrawerHeader>
@@ -176,6 +201,7 @@ export default function MiniDrawer () {
                 ]}
               >
                 <ListItemIcon
+                  className='text-amber-300'
                   sx={[
                     {
                       minWidth: 0,
@@ -263,7 +289,7 @@ export default function MiniDrawer () {
       </Drawer>
       <Box component='main' sx={{ flexGrow: 1, p: 3 }}>
         <DrawerHeader />
-        <VariantCards/>
+        <VariantCards />
 
         {/* <Typography sx={{ marginBottom: 2 }}>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
