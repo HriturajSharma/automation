@@ -15,7 +15,7 @@ jobs:
             cache-dependency-path: package-lock.json
 
       - name: install frontend dependency
-        run: npm ci
+        run: npm i
 
       - name: check vite version
         run: npx vite --version
