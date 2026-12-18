@@ -1,5 +1,10 @@
 name: first test workflow
-on: push
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'dist/**'
 jobs:
   deploye:
     runs-on: ubuntu-latest
