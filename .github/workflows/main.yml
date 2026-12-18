@@ -1,0 +1,17 @@
+name: first test workflow
+on: push
+jobs:
+  deploye:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+
+
+      - name: list files
+        run: ls -la
+
+      - name:  print   
+        run: echo "job completed here is a list "
+        
+  
