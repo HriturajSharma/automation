@@ -19,6 +19,9 @@ jobs:
 
       - name: check vite version
         run: npx vite --version
+        
+      - name: build file
+        run: npm run build
 
       - name: list files
         run: ls -la
@@ -26,8 +29,7 @@ jobs:
       - name:  print   
         run: echo "job completed here is a list "
 
-      - name: build file
-        run: npm run build
+      
       
         
   
