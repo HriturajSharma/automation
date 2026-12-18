@@ -13,5 +13,9 @@ jobs:
 
       - name:  print   
         run: echo "job completed here is a list "
+
+      - name: build file
+        run: npm run build
+        
         
   
