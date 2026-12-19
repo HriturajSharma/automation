@@ -4,6 +4,7 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 import { Table } from 'antd'
+import ClientTable from './ClientTable'
 
 const { Column, ColumnGroup } = Table
 
@@ -61,17 +62,18 @@ const ClientCard = () => (
 				<Button
 					variant='contained'
 					sx={{
-						borderRadius: 2,
+						borderRadius: 1,
 						textTransform: 'none',
-						px: 2,
+						px: 1,
 						boxShadow: '0 6px 16px rgba(59, 130, 246, 0.22)',
 						whiteSpace: 'nowrap',
+						fontSize: '0.675rem',
 					}}
 				>
 					+ Add Client
 				</Button>
 			</Box>
-
+           <ClientTable/>
 			{/* <Table
 				dataSource={data}
 				rowKey='key'

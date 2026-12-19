@@ -1,29 +1,25 @@
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
-import MailIcon from '@mui/icons-material/Mail'
 import MenuIcon from '@mui/icons-material/Menu'
-import InboxIcon from '@mui/icons-material/MoveToInbox'
-import MuiAppBar from '@mui/material/AppBar'
-// import Avatar from '@mui/material/Avatar'
-import Box from '@mui/material/Box'
-// import Card from '@mui/material/Card'
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing'
+import MuiAppBar from '@mui/material/AppBar'
+import Box from '@mui/material/Box'
 import CssBaseline from '@mui/material/CssBaseline'
 import Divider from '@mui/material/Divider'
 import MuiDrawer from '@mui/material/Drawer'
 import IconButton from '@mui/material/IconButton'
 import List from '@mui/material/List'
-import ListItem from '@mui/material/ListItem'
-import ListItemButton from '@mui/material/ListItemButton'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import ListItemText from '@mui/material/ListItemText'
 import { styled, useTheme } from '@mui/material/styles'
 import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
-import * as React from 'react'
-import UserAvatar from './Avatar/Avatar'
+import { PanelLeftClose } from 'lucide-react'
+import { useState } from 'react'
+import SearchBar from '../common/searchBar.jsx'
+import DetailStripe from '../detailStripe/DetailStripe.jsx'
+import UserAvatar from './Avatar/Avatar.jsx'
 import ClientCard from './Cards/clients/ClientCard.jsx'
-import VariantCards from './Cards/VariantCards'
+import VariantCards from './Cards/ResentVisitCard.jsx'
+import Notification from './Notification/Notification.jsx'
+import SideMenuData from './SideMenuData/SideMenuData.jsx'
 
 const drawerWidth = 240
 
@@ -51,250 +47,184 @@ const closedMixin = theme => ({
 const DrawerHeader = styled('div')(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
-  justifyContent: 'flex-end',
-  padding: theme.spacing(0, 1),
-  // necessary for content to be below app bar
-  ...theme.mixins.toolbar
+  justifyContent: 'space-between',
+  height: 64,
+  minHeight: 64,
+  padding: theme.spacing(0, 1.5),
+  boxSizing: 'border-box'
 }))
 
 const AppBar = styled(MuiAppBar, {
   shouldForwardProp: prop => prop !== 'open'
-})(({ theme }) => ({
+})(({ theme, open }) => ({
   zIndex: theme.zIndex.drawer + 1,
   backgroundColor: 'white',
   color: theme.palette.text.primary,
   boxShadow: '0 2px 12px rgba(15, 23, 42, 0.08)',
-
   transition: theme.transitions.create(['width', 'margin'], {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen
   }),
-  variants: [
-    {
-      props: ({ open }) => open,
-      style: {
-        marginLeft: drawerWidth,
-        width: `calc(100% - ${drawerWidth}px)`,
-        transition: theme.transitions.create(['width', 'margin'], {
-          easing: theme.transitions.easing.sharp,
-          duration: theme.transitions.duration.enteringScreen
-        })
-      }
-    }
-  ]
+  ...(open && {
+    marginLeft: drawerWidth,
+    width: `calc(100% - ${drawerWidth}px)`,
+    transition: theme.transitions.create(['width', 'margin'], {
+      easing: theme.transitions.easing.sharp,
+      duration: theme.transitions.duration.enteringScreen
+    })
+  })
 }))
 
 const Drawer = styled(MuiDrawer, {
   shouldForwardProp: prop => prop !== 'open'
-})(({ theme }) => ({
-  width: drawerWidth,
+})(({ theme, open }) => ({
+  width: open ? drawerWidth : `calc(${theme.spacing(8)} + 1px)`,
   flexShrink: 0,
   whiteSpace: 'nowrap',
   boxSizing: 'border-box',
-  variants: [
-    {
-      props: ({ open }) => open,
-      style: {
-        ...openedMixin(theme),
-        '& .MuiDrawer-paper': openedMixin(theme)
-      }
-    },
-    {
-      props: ({ open }) => !open,
-      style: {
-        ...closedMixin(theme),
-        '& .MuiDrawer-paper': closedMixin(theme)
-      }
-    }
-  ]
+  '& .MuiDrawer-paper': open ? openedMixin(theme) : closedMixin(theme)
 }))
 
 export default function MiniDrawer () {
   const theme = useTheme()
-  const [open, setOpen] = React.useState(false)
-
-  const handleDrawerOpen = () => {
-    setOpen(true)
-  }
-
-  const handleDrawerClose = () => {
-    setOpen(false)
-  }
+  const [open, setOpen] = useState(false)
+  const [search, setSearch] = useState('')
 
   return (
-    <Box sx={{ display: 'flex' }}>
+    <Box sx={{ display: 'flex', minHeight: '100vh' }}>
       <CssBaseline />
       <AppBar position='fixed' open={open}>
         <Toolbar>
           <IconButton
             color='inherit'
             aria-label='open drawer'
-            onClick={handleDrawerOpen}
+            onClick={() => setOpen(true)}
             edge='start'
-            sx={[
-              {
-                marginRight: 5
-              },
-              open && { display: 'none' }
-            ]}
+            sx={{ mr: 2, display: open ? 'none' : 'inline-flex' }}
           >
-            <MenuIcon className={'text-slate-700 '} />
+            <MenuIcon />
           </IconButton>
-          <Box sx={{ width: '100%', display: 'flex', alignItems: 'center' }}>
-            {!open && (
-              <Typography
-                sx={{
-                  flexGrow: 1,
-                  color: 'text.primary',
-                  fontWeight: 700,
-                  whiteSpace: 'normal'
-                }}
-                variant='h6'
-                component='div'
-              >
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                  <PrecisionManufacturingIcon />
-                  <Box component='span' className={'flex gap-3 font-bold font-stretch-50%'}>Automation</Box>
-                </Box>
-              </Typography>
-            )}
+          <Box
+            sx={{
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              // backgroundColor: 'red',
 
-            <Box sx={{ ml: 'auto', display: 'flex', justifyContent: 'flex-end' }}>
-              <UserAvatar />
+              gap: 1.5,
+              minWidth: 0
+            }}
+          >
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+              {/* <PrecisionManufacturingIcon /> */}
+              <Box>
+                <p className={'text-[11px] text-slate-500'}>Welcome,</p>
+                <Typography
+                  // className={'text-[12px]'}
+                  sx={{ fontSize: 14, fontWeight: 400, color: '#1e293b' }}
+                  component='span'
+                  // variant='h1'
+                  // fontWeight={700}
+                >
+                  Hrituraj Sharma
+                </Typography>
+              </Box>
+            </Box>
+            <SearchBar
+              value={search}
+              onChange={setSearch}
+              placeholder='Search projects...'
+              className='mx-4 max-w-2xl flex-1'
+            />
+            <Box sx={{ ml: 'auto' }}>
+              <Notification />
             </Box>
           </Box>
         </Toolbar>
       </AppBar>
+
       <Drawer variant='permanent' open={open}>
-        <DrawerHeader
+        <DrawerHeader>
+          {open && (
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                minWidth: 0
+              }}
+            >
+              <PrecisionManufacturingIcon />
+              <Typography component='span' fontWeight={700} noWrap>
+                Automation
+              </Typography>
+            </Box>
+          )}
+
+          {open && (
+            <IconButton
+              aria-label='close drawer'
+              onClick={() => setOpen(false)}
+            >
+              {theme.direction === 'rtl' ? (
+                <ChevronRightIcon />
+              ) : (
+                <PanelLeftClose size={20} strokeWidth={1.5} />
+              )}
+            </IconButton>
+          )}
+
+          {!open && (
+            <IconButton
+              aria-label='open drawer'
+              onClick={() => setOpen(true)}
+              sx={{ mx: 'auto' }}
+            >
+              <PrecisionManufacturingIcon />
+            </IconButton>
+          )}
+        </DrawerHeader>
+
+        <Divider />
+        <Box
           sx={{
             display: 'flex',
-            justifyContent: 'space-between',
-            paddingLeft: '25px'
+            flexDirection: 'column',
+            height: 'calc(100vh - 64px)',
+            overflow: 'hidden'
           }}
         >
-          <div className={'flex gap-3 font-bold font-stretch-50%'}>
-            <PrecisionManufacturingIcon />
-            Automation
-          </div>
-
-          <IconButton aria-label='close drawer' onClick={handleDrawerClose}>
-            {theme.direction === 'rtl' ? (
-              <ChevronRightIcon />
-            ) : (
-              <ChevronLeftIcon />
-              // <Box>hello</Box>
-            )}
-          </IconButton>
-        </DrawerHeader>
-        <Divider />
-        <List>
-          {['Inbox', 'Starred', 'Send email', 'Drafts'].map((text, index) => (
-            <ListItem key={text} disablePadding sx={{ display: 'block' }}>
-              <ListItemButton
-                sx={[
-                  {
-                    minHeight: 48,
-                    px: 2.5
-                  },
-                  open
-                    ? {
-                        justifyContent: 'initial'
-                      }
-                    : {
-                        justifyContent: 'center'
-                      }
-                ]}
-              >
-                <ListItemIcon
-                  className='text-amber-300'
-                  sx={[
-                    {
-                      minWidth: 0,
-                      justifyContent: 'center'
-                    },
-                    open
-                      ? {
-                          mr: 3
-                        }
-                      : {
-                          mr: 'auto'
-                        }
-                  ]}
-                >
-                  {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
-                </ListItemIcon>
-                <ListItemText
-                  primary={text}
-                  sx={[
-                    open
-                      ? {
-                          opacity: 1
-                        }
-                      : {
-                          opacity: 0
-                        }
-                  ]}
-                />
-              </ListItemButton>
-            </ListItem>
-          ))}
-        </List>
-        <Divider />
-        <List>
-          {['All mail', 'Trash', 'Spam'].map((text, index) => (
-            <ListItem key={text} disablePadding sx={{ display: 'block' }}>
-              <ListItemButton
-                sx={[
-                  {
-                    minHeight: 48,
-                    px: 2.5
-                  },
-                  open
-                    ? {
-                        justifyContent: 'initial'
-                      }
-                    : {
-                        justifyContent: 'center'
-                      }
-                ]}
-              >
-                <ListItemIcon
-                  sx={[
-                    {
-                      minWidth: 0,
-                      justifyContent: 'center'
-                    },
-                    open
-                      ? {
-                          mr: 3
-                        }
-                      : {
-                          mr: 'auto'
-                        }
-                  ]}
-                >
-                  {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
-                </ListItemIcon>
-                <ListItemText
-                  primary={text}
-                  sx={[
-                    open
-                      ? {
-                          opacity: 1
-                        }
-                      : {
-                          opacity: 0
-                        }
-                  ]}
-                />
-              </ListItemButton>
-            </ListItem>
-          ))}
-        </List>
+          <List
+            sx={{
+              px: open ? 1 : 0.5,
+              flex: 1,
+              minHeight: 0,
+              overflowY: 'auto',
+              scrollbarWidth: 'none',
+              '&::-webkit-scrollbar': { display: 'none' }
+            }}
+          >
+            <SideMenuData open={open} />
+          </List>
+          <Box sx={{ flexShrink: 0 }}>
+            <UserAvatar open={open} />
+          </Box>
+        </Box>
       </Drawer>
-      <Box component='main' sx={{ flexGrow: 1, p: 3 }}>
-        <DrawerHeader />
+
+      <Box
+        component='main'
+        sx={{
+          flexGrow: 1,
+          minWidth: 0,
+          px: 2,
+          pb: 2,
+          pt: '64px'
+        }}
+      >
+        <DetailStripe />
         <VariantCards />
         <ClientCard />
       </Box>
