@@ -157,7 +157,7 @@ export default function MiniDrawer () {
               }}
             >
               <PrecisionManufacturingIcon />
-              <Typography component='span' fontWeight={700} noWrap>
+              <Typography className='font-bold font-stretch-50%'>
                 Automation
               </Typography>
             </Box>
