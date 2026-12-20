@@ -1,0 +1,24 @@
+import dotenv from 'dotenv'
+import express from 'express'
+import { connectDB } from './config/connection.js'
+import { router as userRouter } from './routes/User.router.js'
+
+dotenv.config()
+connectDB()
+const app = express()
+const PORT = process.env.PORT || 5000
+
+// Middleware to parse JSON requests
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+// app.use(bodyParser.json())
+
+app.get('/health', (req, res) => {
+  res.send('server is running fine')
+})
+
+app.use('/api', userRouter)
+
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`)
+})
