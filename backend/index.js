@@ -1,6 +1,7 @@
 import dotenv from 'dotenv'
 import express from 'express'
 import { connectDB } from './config/connection.js'
+import { router as clientRouter } from './routes/Client.route.js'
 import { router as userRouter } from './routes/User.router.js'
 
 dotenv.config()
@@ -18,6 +19,9 @@ app.get('/health', (req, res) => {
 })
 
 app.use('/api', userRouter)
+
+//client register
+app.use('/api', clientRouter)
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`)

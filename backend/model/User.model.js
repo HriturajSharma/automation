@@ -26,7 +26,6 @@ const userSchema = new mongoose.Schema(
   }
 )
 
-
 let userModel = mongoose.model('User', userSchema)
 
 export { userModel }
