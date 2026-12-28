@@ -1,18 +1,19 @@
 import CustomLiquidButton from '@/common/LiquidButton'
+import { HttpPost } from '@/helper/api'
 import { zodResolver } from '@hookform/resolvers/zod'
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 
 import {
-    ArrowRight,
-    Eye,
-    EyeOff,
-    Lock,
-    Mail,
-    Sparkle,
-    Sparkles,
-    User
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  Sparkle,
+  Sparkles,
+  User
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -70,10 +71,13 @@ function AuthPage ({ onLogin }) {
     setShowPassword(false)
     reset()
   }
-
+  const [resData, setResData] = useState('')
+  console.log("resData####",resData)
   const onSubmit = async data => {
     console.log(`${mode} data:`, data)
-
+    let res = await HttpPost('/login', data)
+    console.log('res____________', res)
+    setResData(res)
     // Connect your backend API here
     onLogin?.()
   }
